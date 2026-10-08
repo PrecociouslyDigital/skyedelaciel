@@ -89,3 +89,14 @@ TUMBLR_SESSION is currently the user's to do by hand.
 Later the same day: the user approved it. `npm run tumblr:session`
 (tools/tumblr-session.mjs) opens the editor through `withEditor`, and pipes
 the tumblr.com cookies into `gh secret set TUMBLR_SESSION`, never printing them.
+
+## 2026-10-08 — The live check has never seen the stamp from CI
+
+Every CI run reports the blog "(unstamped)", from both `tumblr:check` and the
+upload's confirmation, which share `liveStamp()`. The same `fetch` from home
+finds the stamp (it was `1e0809064bcd4bde`, the build CI had just uploaded),
+so the upload itself was working; what Tumblr serves a GitHub runner differs.
+Likely a datacenter-address difference (a challenge, consent page or
+redirect), but unconfirmed: the check never said what it got. `liveStamp()`
+now returns, in place of a missing stamp, the status, the final origin and
+path (no query) and the `<title>`, so the next red run says.

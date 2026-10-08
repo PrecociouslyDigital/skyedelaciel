@@ -45,7 +45,7 @@ await withEditor(async (page) => {
     }
     if (live !== built) {
         console.error(
-            `Saved, but the blog still wears theme ${live ?? "(unstamped)"}, not ${built}. ` +
+            `Saved, but the blog still wears theme ${live}, not ${built}. ` +
                 "Tumblr's editor may have changed; see breadcrumbs/tools/tumblr-upload.mjs.md.",
         );
         process.exitCode = 1;

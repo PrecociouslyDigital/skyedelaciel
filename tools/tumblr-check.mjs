@@ -21,16 +21,26 @@ export const THEME = fileURLToPath(
 
 export const builtStamp = () => readStamp(readFileSync(THEME, "utf8"));
 
+/**
+ * The live blog's stamp, or, when the page it serves has none, a
+ * description of that page instead: its status, origin and path, and title.
+ */
 export async function liveStamp() {
     const response = await fetch(TUMBLR, { cache: "no-store" });
-    return readStamp(await response.text());
+    const html = await response.text();
+    const { origin, pathname } = new URL(response.url);
+    const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1].trim();
+    return (
+        readStamp(html) ??
+        `(unstamped: ${response.status} from ${origin}${pathname}, titled “${title ?? ""}”)`
+    );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const [built, live] = [builtStamp(), await liveStamp()];
     if (built !== live) {
         console.error(
-            `${TUMBLR} is wearing theme ${live ?? "(unstamped)"}, not ${built}. ` +
+            `${TUMBLR} is wearing theme ${live}, not ${built}. ` +
                 "Run `npm run tumblr:upload`, or paste dist-tumblr/theme.html into the theme editor.",
         );
         process.exitCode = 1;
