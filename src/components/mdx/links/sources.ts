@@ -12,6 +12,7 @@ import { toCsl } from "./crossref";
 import { documentTitle } from "./html";
 import { infoboxFields } from "./infobox";
 import { memoise } from "./memo";
+import { readPdf } from "./pdf";
 import { onSite, SITE_HOST } from "../../../site";
 import type { LinkEntry, LinkKind, ResolvedLink } from "./types";
 
@@ -281,6 +282,29 @@ async function pageImage(
     return image;
 }
 
+/** A link to a bare PDF, which has no page around it to carry OpenGraph tags. */
+async function pdfLink(url: string): Promise<ResolvedLink | undefined> {
+    const res = await fetch(url);
+    if (!res.headers.get("content-type")?.startsWith("application/pdf")) {
+        return undefined;
+    }
+    const pdf = await readPdf(url, new Uint8Array(await res.arrayBuffer()));
+    return {
+        resolution: "resolved",
+        kind: "external",
+        csl: webpageEntry(url, {
+            title: pdf.title,
+            "container-title": new URL(url).hostname,
+            ...(pdf.author && { author: [{ literal: pdf.author }] }),
+            ...(pdf.issued && { issued: pdf.issued }),
+            accessed: todayParts(),
+        }),
+        ...(pdf.opening && {
+            summary: { type: "text", content: pdf.opening },
+        }),
+    };
+}
+
 const external: RemoteSource = {
     kind: "external",
     // The fallback: whatever no other source claimed.
@@ -288,7 +312,15 @@ const external: RemoteSource = {
     // An arrow off the page, for the one kind of link that leaves it.
     mark: "↗",
     resolve: async (url) => {
-        const { result, html } = await ogs({ url });
+        // The scraper refuses anything but HTML without saying what it got,
+        // so only a failed scrape asks whether the link was a PDF.
+        const scraped = await ogs({ url }).catch(async (error: unknown) => {
+            const pdf = await pdfLink(url);
+            if (pdf === undefined) throw error;
+            return pdf;
+        });
+        if ("resolution" in scraped) return scraped;
+        const { result, html } = scraped;
 
         // Fallback: the document's own <title> when OG/DC tags are absent.
         const title =
