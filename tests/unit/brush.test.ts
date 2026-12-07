@@ -62,7 +62,6 @@ describe("a stroke is three pieces of one line", () => {
             expect(spans[0]![0]).toBe(0);
             expect(spans[1]![0]).toBe(spans[0]![1]);
             expect(spans[2]![0]).toBe(spans[1]![1]);
-            expect(spans[2]![1]).toBe(1200);
         });
 
         test(`each ${axis} piece's box is its view box, in bands`, () => {

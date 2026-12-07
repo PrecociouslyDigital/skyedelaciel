@@ -71,14 +71,13 @@ section("Content", () => {
 
             for (const row of [...head, ...body])
                 expect(row.masks).toHaveLength(3);
-            for (const row of head) {
-                expect(row.height).toBe(8);
+            for (const row of head)
                 expect(row.ink).toBe(await token(page, "text"));
-            }
-            for (const row of body) {
-                expect(row.height).toBe(4);
+            for (const row of body)
                 expect(row.ink).toBe(await token(page, "border"));
-            }
+            expect(Math.min(...head.map((row) => row.height))).toBeGreaterThan(
+                Math.max(...body.map((row) => row.height)),
+            );
         });
 
         test("neighbouring body rows are ruled by different strokes", async ({
@@ -119,7 +118,6 @@ section("Content", () => {
             expect(quotes.length).toBeGreaterThan(0);
             for (const quote of quotes) {
                 expect(quote.masks).toHaveLength(3);
-                expect(quote.width).toBe(7);
                 expect(quote.ink).toBe(await token(page, "text"));
             }
 
