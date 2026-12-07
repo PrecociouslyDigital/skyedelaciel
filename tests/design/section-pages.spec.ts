@@ -1,6 +1,7 @@
 import { expect, onlyIn, section, SHELF, test } from "./_harness";
 
-const EVERYTHING_ELSE = ".everything-else";
+/** What the page does not link to, listed after what its author wrote. */
+const EVERYTHING_ELSE = "article > .pieces";
 
 section("Section pages", () => {
     test.beforeEach(async ({ page }) => {
@@ -33,18 +34,16 @@ section("Section pages", () => {
         await expect(listed).toHaveAttribute("href", SHELF.unlinked);
     });
 
-    test("Everything Else is a heading with an entry in the contents", async ({
-        page,
-    }) => {
-        const heading = page.locator(`${EVERYTHING_ELSE} h2`);
-        await expect(heading).toHaveText(/Everything Else/);
-        await expect(heading.locator("a")).toHaveAttribute(
-            "href",
-            "#everything-else",
-        );
-        await expect(
-            page.locator('.toc a[href="#everything-else"]').first(),
-        ).toBeAttached();
+    test("every entry in the contents leads somewhere", async ({ page }) => {
+        const targets = await page
+            .locator(".toc a[href^='#']")
+            .evaluateAll((links) =>
+                links.map((link) => link.getAttribute("href")!.slice(1)),
+            );
+        expect(targets.length).toBeGreaterThan(0);
+        for (const id of targets) {
+            await expect(page.locator(`[id="${id}"]`)).toBeAttached();
+        }
     });
 
     test("with nothing left over, Everything Else is left out", async ({
@@ -55,10 +54,7 @@ section("Section pages", () => {
         await expect(page.locator(".front-matter .title")).toHaveText(
             "Fiction",
         );
-        await expect(page.locator(EVERYTHING_ELSE)).toHaveCount(0);
-        await expect(
-            page.locator('.toc a[href="#everything-else"]'),
-        ).toHaveCount(0);
+        await expect(page.locator(`${EVERYTHING_ELSE} li`)).toHaveCount(0);
     });
 
     section("Navbar", () => {

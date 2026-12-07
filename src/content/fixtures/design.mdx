@@ -165,7 +165,7 @@ While the site is under construction, the home page says only that, as a picture
 
 A section of the site is a directory of articles with an `index.mdx` of its own. That file is the section's page, at the directory's path, and every article under the directory belongs to the section. A section page is written like any other page: a title and an abstract, `##` headings to group its pieces, and links to them and to work published elsewhere, with all the usual [popovers](#popover). It has no dates of its own, and so no byline and no [stamp](#annotation).
 
-What the page does not link to is not lost. It closes with **Everything Else**: the section's published pieces that the page does not link to, set off by a long vine as [works referenced](#bibliography) are, and listed in the table of contents beside the page's own groups. When the page links to every piece, the group and its entry are left out.
+What the page does not link to is not lost. After what the author wrote comes a list of the section's published pieces that the page does not link to, with no heading of its own, so a section page with nothing written is simply that list.
 
 ## Not found
 
@@ -225,7 +225,7 @@ In print, the table of contents should be in line with the content, always expan
 
 Headings are set in the display face, apart from the prose. Each is numbered as a section of its page (1, 1.1, 1.2, 2), counting from the shallowest level the page uses. A page whose headings skip a level fails the build, since a skipped level has no number that would mean anything.
 
-The number closes the heading as `§ 5.4`: the section sign that marks every address on this site, and the heading's number, set in muted ink and always shown. It is the heading's only link. The words are plain text, so a reader selecting them never follows a link by accident. A heading that stands outside the page's outline, such as a section page's Everything Else, closes with a bare `§`.
+The number closes the heading as `§ 5.4`: the section sign that marks every address on this site, and the heading's number, set in muted ink and always shown. It is the heading's only link. The words are plain text, so a reader selecting them never follows a link by accident. A heading that stands outside the page's outline closes with a bare `§`.
 
 Clicking the number copies the heading's full address to the clipboard and puts it in the address bar, without moving the page. The machine answers with a receipt: it draws its [bounding box](#annotation) tight round the heading, the number turns `signal`, and beside the box the word COPIED resolves in as an entry of the contents does. On a narrow screen, where there is no room beside the box, the word stands over its right-hand corner instead. After a moment and a half the box lifts and the word unresolves. A screen reader hears "Link copied". Without javascript the number is an ordinary link to the heading. On paper the number prints as plain text in ink, and none of the receipt does.
 
