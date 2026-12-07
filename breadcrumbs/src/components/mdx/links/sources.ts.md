@@ -147,3 +147,14 @@ tests). Only this site's own pages go unfetched, and that is now the type:
 `InternalSource` has no `resolve`, `RemoteSource` always does, and `kind`
 discriminates them. `byKind` is `satisfies Record<LinkKind, Source>` rather
 than annotated with it, so `sourceOf("doi")` is a `RemoteSource`.
+
+## 2026-12-07 — PDFs resolve as `external`
+
+A bare PDF is still a link off the page, so it keeps the `external` kind and
+its ↗ rather than getting a kind of its own. `ogs` refuses non-HTML with
+"Must scrape an HTML page" and no content type, so the PDF check only runs
+after a failed scrape: one extra GET for links that were failing anyway,
+none for ordinary pages, and it catches PDFs whose URL doesn't end in `.pdf`.
+alpo.ge/remark.pdf has blank /Title and /Author and no heading on page 1, so
+it gets its file name as a title; manual-links.json is the place to give it a
+better one.
