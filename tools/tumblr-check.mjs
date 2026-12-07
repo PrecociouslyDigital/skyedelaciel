@@ -29,7 +29,7 @@ export async function liveStamp() {
     const response = await fetch(TUMBLR, { cache: "no-store" });
     const html = await response.text();
     const { origin, pathname } = new URL(response.url);
-    const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1].trim();
+    const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1]?.trim();
     return (
         readStamp(html) ??
         `(unstamped: ${response.status} from ${origin}${pathname}, titled “${title ?? ""}”)`
