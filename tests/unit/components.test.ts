@@ -421,7 +421,7 @@ describe("Heading", () => {
     const render = (props: Record<string, unknown>) =>
         withIslands
             .renderToString(Heading, {
-                props: { as: "h2", ...props },
+                props: { tag: "h2", ...props },
                 slots: { default: "Default Style" },
             })
             .then((html) => parse(clean(html)));
