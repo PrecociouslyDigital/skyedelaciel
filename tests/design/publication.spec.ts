@@ -1,3 +1,4 @@
+import { hanDay } from "../../src/content/schedule";
 import { expect, onlyIn, section, SHELF, test } from "./_harness";
 
 const { scheduled } = SHELF;
@@ -12,7 +13,7 @@ section("Publication", () => {
         );
         await expect(page.locator("article")).toHaveAttribute(
             "data-rail",
-            /^9999-12-31/,
+            new RegExp(`^${hanDay(new Date("9999-12-31"))}`),
         );
     });
 

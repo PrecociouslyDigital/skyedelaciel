@@ -120,7 +120,9 @@ section("Motion", () => {
         }) => {
             await context.grantPermissions(["clipboard-write"]);
             await page.goto(path);
-            await (await copyLink(page, "article")).click();
+            const link = await copyLink(page, "article");
+            await link.click();
+            await expect(link).toHaveAttribute("data-receipt", "shown");
 
             const receipt = (await running(page)).filter(({ where }) =>
                 where.startsWith("receipt-word"),
