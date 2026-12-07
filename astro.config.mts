@@ -8,6 +8,7 @@ import svelte from "@astrojs/svelte";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import rehypeSlug from "rehype-slug";
+import remarkInlineFootnote from "remark-inline-footnote";
 import type { RemarkPlugin } from "@astrojs/markdown-remark";
 import type { PluggableList } from "unified";
 
@@ -57,7 +58,7 @@ const extractLinks: RemarkPlugin = () => async (tree, file) => {
 };
 
 /** What every page of prose is put through, Markdown and MDX alike. */
-const remarkPlugins = [extractLinks];
+const remarkPlugins = [remarkInlineFootnote, extractLinks];
 const rehypePlugins = [rehypeSlug, rehypeCodeBlocks, rehypeTaskLists];
 
 /**

@@ -45,6 +45,7 @@
         "open-graph-scraper": "^6.11.0",
         "ramda": "^0.32.0",
         "rehype-slug": "^6.0.0",
+        "remark-inline-footnote": "^1.0.5",
         "sass": "^1.97.3",
         "ts-pattern": "^5.9.0",
         "unist-util-visit": "^5.1.0",
