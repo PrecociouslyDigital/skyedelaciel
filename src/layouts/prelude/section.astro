@@ -39,15 +39,6 @@ const contents = everythingElse.length > 0 ? [...headings, closing] : headings;
 
         <slot />
 
-        {
-            everythingElse.length > 0 && (
-                <section class="everything-else closing">
-                    <H2 id={closing.slug} unnumbered>
-                        {closing.text}
-                    </H2>
-                    <PieceList pieces={everythingElse} />
-                </section>
-            )
-        }
+        <PieceList pieces={everythingElse} />
     </article>
 </Shell>
